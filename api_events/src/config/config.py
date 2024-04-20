@@ -16,7 +16,6 @@ class Settings(BaseSettings):
     # authjwt_secret_key: str = Field('most-secret_token', env='JWT_SECRET_KEY')
     # access_expires: int = Field(1500, env='JWT_ACCESS_EXPIRE_TIME_IN_MINUTES')
     celery_broker_url: str = os.getenv('CELERY_BROKER_URL')
-    celery_result_backend: str = os.getenv('CELERY_RESULT_BACKEND')
 
 
 settings = Settings()
