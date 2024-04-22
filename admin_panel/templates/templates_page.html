@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector Template</title>
+    <style>
+        textarea {
+            width: 100%;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+<!--    <label for="templates_select">Выберите тип поиска</label>-->
+    <select id="template_select" name="templates_select"
+            onchange="updateText()">
+        {% for element in templates_select %}
+            <option value="{{ element.value }}">{{ element.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br>
+    <textarea id="textArea">
+        {{templates[]}}
+    </textarea>
+
+    <script>
+        function updateText() {
+            var selector = document.getElementById("template_select");
+            var textarea = document.getElementById("textArea");
+            var selectedOption = selector.value;
+            var newText = "{{ templates|tojson}}";
+
+            console.log(typeof newText)
+            // textarea.innerHTML = newText[selectedOption];
+        }
+    </script>
+</body>
+</html>

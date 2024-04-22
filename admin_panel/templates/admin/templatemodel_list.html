@@ -1,0 +1,32 @@
+{% extends 'admin/model/list.html' %}
+
+{% block body %}
+    {{ super() }}
+    <button id="send_data_button">Отправить письмо</button>
+{% endblock %}
+
+{% block tail %}
+    {{ super() }}
+    <script>
+        $('#send_data_button').click(function() {
+            var selectedRows = [];
+            $('input[type=checkbox][name="rowid"]:checked').each(function() {
+                var rowId = $(this).closest('tr').find('.col-id').text().trim();;
+                selectedRows.push(rowId);
+            });
+            $.ajax({
+                type: 'POST',
+                url: '/notifications/sendNotification',
+                data: JSON.stringify({"templateIds": selectedRows}),
+                contentType: 'application/json',
+                success: function(response) {
+                    alert('Уведомление отправлено')
+                },
+                error: function(xhr, status, error) {
+                    alert('Ошибка')
+                }
+            });
+        });
+
+    </script>
+{% endblock %}
