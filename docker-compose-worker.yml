@@ -1,0 +1,49 @@
+name: spr10
+version: '3.9'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13.0-management
+    hostname: rabbitmq
+    restart: always
+    ports:
+      - 15672:15672   # for management interface
+      - 5672:5672     # for AMQP
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 20s
+      retries: 3
+
+  api_notif:
+    container_name: api_notif
+    build:
+      context: ./api_notif
+    env_file:
+      - .env
+#    expose:
+#      - $NOTIF_FASTAPI_PORT
+    ports:
+      - 7555:7555
+
+    healthcheck:
+      test: curl -s -f http://localhost:$NOTIF_FASTAPI_PORT/notif/openapi || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 3
+    restart: always
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+
+  worker_notif:
+    container_name: worker_notif
+    build:
+      context: ./worker
+    env_file:
+      - .env
+    restart: always
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
