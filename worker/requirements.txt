@@ -1,0 +1,5 @@
+aio-pika==9.4.1
+pydantic==2.7.0
+pydantic-settings==2.2.1
+orjson==3.10.1
+

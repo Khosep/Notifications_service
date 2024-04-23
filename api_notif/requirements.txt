@@ -1,0 +1,9 @@
+aio-pika==9.4.1
+fastapi==0.110.2
+pydantic==2.7.0
+pydantic-settings==2.2.1
+gunicorn==22.0.0
+uvicorn==0.29.0
+
+orjson==3.10.1
+
