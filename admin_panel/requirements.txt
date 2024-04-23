@@ -1,3 +1,8 @@
 flask
 Flask-Migrate
 Flask-Admin
+flask-login
+Flask-BasicAuth
+flask_wtf
+flask_bcrypt
+email_validator

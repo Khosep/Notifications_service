@@ -76,3 +76,9 @@ msgstr "Смс"
 
 msgid "general"
 msgstr "Общее"
+
+msgid "login"
+msgstr "Войти"
+
+msgid "authorization"
+msgstr "Авторизация"

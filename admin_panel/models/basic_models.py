@@ -1,4 +1,15 @@
+from flask_login import UserMixin
 from admin_panel.src import db
+
+
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.Text)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    pwd = db.Column(db.String(300), nullable=False, unique=True)
+
+    def __repr__(self):
+        return '<User %r>' % self.username
 
 
 class NotificationTypes(db.Model):
