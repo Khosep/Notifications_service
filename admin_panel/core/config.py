@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = Field('my_secret', env='SECRET_KEY')
     NOTIFICATION_TYPES : list = ['email', 'websocket', 'sms']
     ACTION_TYPES : list = ['general']
+    STORAGE_PATH: str = os.getenv('STORAGE_PATH', 'storage')
 
 
 settings = Settings()

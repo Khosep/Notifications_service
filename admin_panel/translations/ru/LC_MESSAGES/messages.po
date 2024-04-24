@@ -82,3 +82,6 @@ msgstr "Войти"
 
 msgid "authorization"
 msgstr "Авторизация"
+
+msgid "users_file_csv"
+msgstr "Файл с пользователями (.csv)"

@@ -1,27 +1,25 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, session, request, redirect, url_for
+from flask import Flask, session, request
 from flask_bcrypt import Bcrypt
 from flask_migrate import Migrate
-from flask_login import LoginManager, current_user
+from flask_login import LoginManager
 from flask_admin import Admin
 from flask_babel import Babel
-from flask_sqlalchemy import SQLAlchemy
 from flask_babel import lazy_gettext as _l
-from flask_basicauth import BasicAuth
+from flask_sqlalchemy import SQLAlchemy
 
 from admin_panel.core.config import settings
-from admin_panel.views.basic_views import MyAdminIndexView
 
 load_dotenv('admin_panel/.env')
 
 babel = Babel()
-db = SQLAlchemy()
 admin = Admin()
 migrate = Migrate()
 bcrypt = Bcrypt()
 login_manager = LoginManager()
+db = SQLAlchemy()
 
 
 def get_locale():
@@ -40,6 +38,7 @@ def create_app():
     from admin_panel.models.basic_models import TemplateModel, Tasks
     from admin_panel.routes.notifications import bp as bp_notifications
     from admin_panel.views.basic_views import TemplateModelView, TasksModelView
+    from admin_panel.views.basic_views import MyAdminIndexView
 
     admin.add_view(TasksModelView(Tasks, db.session, name=_l('tasks')))
     admin.add_view(TemplateModelView(TemplateModel, db.session, name=_l(

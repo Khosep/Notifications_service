@@ -1,6 +1,9 @@
 {% extends 'admin/master.html' %}
 {% block body %}
-<h1>{{ _('Welcome to the admin panel!') }}</h1>
+<div style="text-align: center;">
+    <h1>{{ _('Welcome to the admin panel!') }}</h1>
+</div>
+
 <br/>
 <div style="text-align: center;">
     <img src="{{ url_for('static', filename='images/welcome.PNG') }}">
