@@ -6,3 +6,4 @@ Flask-BasicAuth
 flask_wtf
 flask_bcrypt
 email_validator
+wemake-python-styleguide

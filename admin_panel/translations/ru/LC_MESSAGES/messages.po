@@ -30,8 +30,8 @@ msgid "variables"
 msgstr "Переменные"
 
 #: views/basic_views.py:25
-msgid "group"
-msgstr "Группа людей"
+msgid "users"
+msgstr "Список людей"
 
 #: views/basic_views.py:20
 msgid "template_name"

@@ -43,7 +43,7 @@ def upgrade():
     sa.Column('template_id', sa.Integer(), nullable=False),
     sa.Column('subject', sa.Text(), nullable=True),
     sa.Column('variables', sa.Text(), nullable=True),
-    sa.Column('group', sa.Text(), nullable=True),
+    sa.Column('users', sa.Text(), nullable=True),
     sa.ForeignKeyConstraint(['template_id'], ['template_model.id'], ),
     sa.PrimaryKeyConstraint('id')
     )

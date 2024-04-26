@@ -1,13 +1,11 @@
 from flask_bcrypt import check_password_hash
-import traceback
 from admin_panel.src import create_app
-from flask import request, Response, render_template, redirect, url_for, \
-    flash,session
+from flask import request, Response, render_template, flash, session
 from datetime import timedelta
 from flask_login import login_user, logout_user
 from flask_babel import lazy_gettext as _l
-from admin_panel.forms.forms import login_form
-from admin_panel.models.basic_models import User
+from admin_panel.forms.forms import LoginForm
+from flask import redirect, url_for
 
 app = create_app()
 
@@ -26,9 +24,10 @@ def session_handler():
     app.permanent_session_lifetime = timedelta(minutes=15)
 
 
-@app.route('/login', methods=['GET', 'POST'],strict_slashes=False)
+@app.route('/login', methods=['GET', 'POST'], strict_slashes=False)
 def login():
-    form = login_form()
+    from admin_panel.models.basic_models import User
+    form = LoginForm()
 
     if form.validate_on_submit():
         try:
@@ -42,8 +41,7 @@ def login():
             else:
                 flash("Такого пользователя нет")
         except Exception as e:
-            print(traceback.format_exc())
-            # flash(e, "danger")
+            flash(e, "danger")
 
     return render_template("admin/auth/login.html",
                            form=form,
@@ -56,5 +54,3 @@ def login():
 def logout():
     logout_user()
     return 'Logged out'
-
-
