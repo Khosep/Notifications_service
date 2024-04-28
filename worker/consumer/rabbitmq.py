@@ -1,4 +1,3 @@
-import json
 from abc import ABC, abstractmethod
 from typing import Callable
 
@@ -52,7 +51,6 @@ class RabbitMQBroker(Broker):
             logger.info('RabbitMQ connection established')
             return self._connection
         except Exception as e:
-            print(e)
             logger.error(f'Connection error: {e}')
 
     async def _declare_exchange(self, exchange_name: str):

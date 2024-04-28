@@ -4,9 +4,8 @@ from typing import Callable
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from handler.handler import (handler1, handler2, handler3)
+from core.schemas import SMTPData
 
-# Корень проекта
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_PATH = os.path.join(os.path.dirname(BASE_DIR), ".env")
 
@@ -41,13 +40,44 @@ class Settings(BaseSettings):
 
     @property
     def queue_handler_map(self) -> dict[str, Callable]:
+        from handler.handler import (handler1, handler2, handler3)
         return {
             self.rabbitmq_queue_manager: handler1,
             self.rabbitmq_queue_service: handler2,
             self.rabbitmq_queue_scheduler: handler3,
         }
 
+    # Настройки SMTP (Yandex)
+    smtp_server: str = 'smtp.yandex.ru'
+    smtp_port: int = 465
+    smtp_login: str = 'your_login'
+    smtp_password: str = 'your_password'
+    smtp_email: str = 'your_login@yandex.ru'
+    smtp_use_tls: bool = True
+
+    # "is_real_sending=False - (ретранслирует сообщение в консоль)"
+    # команда для запуска локального почтового сервера:
+    # sudo python -m smtpd -n -c DebuggingServer localhost:25
+    is_real_sending: bool = True
+
+    @property
+    def smtp_data(self) -> SMTPData:
+        if not self.is_real_sending:
+            return SMTPData(sender=self.smtp_email)
+
+        return SMTPData(
+            sender=self.smtp_email,
+            hostname=self.smtp_server,
+            port=self.smtp_port,
+            username=self.smtp_login,
+            password=self.smtp_password,
+            use_tls=self.smtp_use_tls,
+        )
+
+    # TODO [Временно] -> Delete
+    # Указать реальные адреса (если хочется проверить)
+    real_email_1: str = 'to_real_email1@example.com'
+    real_email_2: str = 'to_real_emai21@example.com'
 
 
 settings = Settings()
-
