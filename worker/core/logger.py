@@ -2,8 +2,8 @@ import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-LOGS_DIR = Path().resolve() / 'logs'
-LOG_FILE = 'etl_ugc'
+LOGS_DIR = Path(__file__).parent.parent.resolve() / 'logs'
+LOG_FILE = 'worker'
 LOG_FILE_SIZE = 5 * 1024 * 1024
 
 logger = logging.getLogger(__name__)
