@@ -1,0 +1,87 @@
+# Translations template for PROJECT.
+# Copyright (C) 2024 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-04-20 18:32+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.14.0\n"
+
+#: views/basic_views.py:25
+msgid "template"
+msgstr "Шаблон"
+
+#: views/basic_views.py:25
+msgid "subject"
+msgstr "Тема"
+
+
+#: views/basic_views.py:25
+msgid "variables"
+msgstr "Переменные"
+
+#: views/basic_views.py:25
+msgid "users"
+msgstr "Список людей"
+
+#: views/basic_views.py:20
+msgid "template_name"
+msgstr "Имя шаблона"
+
+#: views/basic_views.py:18
+msgid "content"
+msgstr "Содержимое шаблона"
+
+#: views/basic_views.py:19
+msgid "notification_type"
+msgstr "Тип уведомления"
+
+
+#: views/basic_views.py:20
+msgid "action_type"
+msgstr "Тип события"
+
+
+#: __init__.py:34
+msgid "templates"
+msgstr "Шаблоны уведомлений"
+
+#: __init__.py:34
+msgid "tasks"
+msgstr "Задачи на отправку уведомлений"
+
+msgid "Welcome to the admin panel!"
+msgstr "Добро пожаловать в админ панель"
+
+msgid "id"
+msgstr "Идентификатор"
+
+msgid "email"
+msgstr "Эл.почта"
+
+msgid "websocket"
+msgstr "Пуш уведомление"
+
+msgid "sms"
+msgstr "Смс"
+
+msgid "general"
+msgstr "Общее"
+
+msgid "login"
+msgstr "Войти"
+
+msgid "authorization"
+msgstr "Авторизация"
+
+msgid "users_file_csv"
+msgstr "Файл с пользователями (.csv)"
