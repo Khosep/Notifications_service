@@ -74,10 +74,5 @@ class Settings(BaseSettings):
             use_tls=self.smtp_use_tls,
         )
 
-    # TODO [Временно] -> Delete
-    # Указать реальные адреса (если хочется проверить)
-    real_email_1: str = 'to_real_email1@example.com'
-    real_email_2: str = 'to_real_emai21@example.com'
-
 
 settings = Settings()

@@ -43,6 +43,7 @@ class TemplateModel(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.Text)
     content = db.Column(db.Text)
+    subject = db.Column(db.Text)
     notification_type = db.Column(db.Text, db.ForeignKey(
         'notification_types.id'),
                                   nullable=False)
@@ -65,9 +66,8 @@ class Tasks(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     template_id = db.Column(db.Integer, db.ForeignKey('template_model.id'),
                             nullable=False)
-    subject = db.Column(db.Text)
+
     template = db.relationship('TemplateModel', back_populates='tasks')
-    variables = db.Column(db.Text)
     users = db.Column(db.Text)
 
     def as_dict(self):

@@ -17,6 +17,14 @@ class Settings(BaseSettings):
     rabbitmq_host: str = Field(default='localhost')
     rabbitmq_port: int = Field(default='5672')
 
+    admin_p_postgres_user: str = Field('postgres', env='POSTGRES_USER')
+    admin_p_postgres_password: str = Field('postgres', env='POSTGRES_PASSWORD')
+    admin_p_postgres_host: str = Field('localhost', env='POSTGRES_HOST')
+    admin_p_postgres_port: str = Field('5432', env='POSTGRES_PORT')
+    admin_p_postgres_db: str = Field('notification_templates',
+                                     env='POSTGRES_DB')
+    admin_p_postgres_db_echo: bool = Field(False, env='POSTGRES_DB_ECHO')
+
     @property
     def rabbitmq_dsn(self) -> str:
         return f'amqp://{self.rabbitmq_user}:{self.rabbitmq_password}@{self.rabbitmq_host}:{self.rabbitmq_port}/'

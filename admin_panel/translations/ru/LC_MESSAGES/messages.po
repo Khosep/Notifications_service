@@ -26,10 +26,6 @@ msgstr "Тема"
 
 
 #: views/basic_views.py:25
-msgid "variables"
-msgstr "Переменные"
-
-#: views/basic_views.py:25
 msgid "users"
 msgstr "Список людей"
 

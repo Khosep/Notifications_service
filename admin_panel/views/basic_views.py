@@ -45,11 +45,9 @@ class TasksModelView(ModelView):
 
     column_labels = {
         'template': _l('template'),
-        'subject': _l('subject'),
-        'variables': _l('variables'),
         'users': _l('users')
     }
-    form_columns = ['template', 'subject', 'variables', 'users_file']
+    form_columns = ['template', 'users_file']
 
     form_extra_fields = {
         'users_file': FileUploadField(_l('users_file_csv'),
