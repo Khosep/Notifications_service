@@ -1,14 +1,14 @@
-name: spr10
 version: '3.9'
 
 services:
   rabbitmq:
     image: rabbitmq:3.13.0-management
+    container_name: "rabbitmq"
     hostname: rabbitmq
     restart: always
     ports:
-      - 15672:15672   # for management interface
-      - 5672:5672     # for AMQP
+      - 15672:15672
+      - 5672:5672
     healthcheck:
       test: rabbitmq-diagnostics -q ping
       interval: 10s
@@ -21,10 +21,8 @@ services:
       context: ./api_notif
     env_file:
       - .env
-#    expose:
-#      - $NOTIF_FASTAPI_PORT
     ports:
-      - 7555:7555
+      - 7555
 
     healthcheck:
       test: curl -s -f http://localhost:$NOTIF_FASTAPI_PORT/notif/openapi || exit 1
@@ -47,3 +45,37 @@ services:
     depends_on:
       rabbitmq:
         condition: service_healthy
+
+
+  celery_worker:
+    build:
+      context: ./celery_worker
+    container_name: celery_worker
+    command: celery -A app worker --loglevel=info
+    volumes:
+      - "./celery_worker:/app"
+    depends_on:
+      - rabbitmq
+      - mongo
+
+  celery_beat:
+    build:
+      context: ./celery_worker
+    container_name: celery_beat
+    command: celery -A app beat --loglevel=info
+    volumes:
+      - "./celery_worker:/app"
+    depends_on:
+      - rabbitmq
+      - mongo
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    expose:
+      - "6379"
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      retries: 5

@@ -33,7 +33,7 @@ class Broker(ABC):
 
 
 class RabbitMQBroker(Broker):
-    """Класс RabbitMQ брокера для обслуживания очередей сообщений"""
+    """Класс RabbitMQ брокера для обслуживания очередей сообщений."""
 
     def __init__(self, dsn: str | None = None):
         self._dsn = dsn or settings.rabbitmq_dsn

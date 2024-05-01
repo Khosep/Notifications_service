@@ -1,9 +1,7 @@
-import asyncio
 from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI
-from fastapi.responses import ORJSONResponse
 
 from api.v1 import notification
 from core.config import settings
@@ -23,7 +21,7 @@ async def lifespan(app: FastAPI):
         queue = await rabbitmq_producer.producer.declare_queue(queue_name)
         # TODO routing_key не передан, т.е. совпадает с названием очереди:
         await rabbitmq_producer.producer.bind(queue)
-    #await asyncio.Future()
+
     logger.info("Приложение запущено")
     yield
     # Логика при завершении приложения.
