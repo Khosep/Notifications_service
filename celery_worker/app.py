@@ -12,7 +12,7 @@ app.conf.timezone = 'UTC'
 app.conf.beat_schedule = {
     'run-me-every-ten-seconds': {
         'task': 'app.send_weekly_films',
-        'schedule': crontab(minute=30),
+        'schedule': crontab(day_of_week=5),
     }
 }
 
