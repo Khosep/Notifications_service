@@ -48,11 +48,8 @@ def create_app():
     app = Flask(__name__, template_folder='../templates',
                 static_folder='../static')
     app.config['SQLALCHEMY_DATABASE_URI'] = settings.SQLALCHEMY_DATABASE_URI
-    app.config['BASIC_AUTH_USERNAME'] = os.getenv('SUPER_USER')
-    app.config['BASIC_AUTH_PASSWORD'] = os.getenv('SUPER_PASSSWORD')
-    app.config['BASIC_AUTH_FORCE'] = True
-
     app.config['SECRET_KEY'] = settings.SECRET_KEY
+
     db.init_app(app)
     babel.init_app(app, locale_selector=get_locale,
                    default_translation_directories='../translations')
