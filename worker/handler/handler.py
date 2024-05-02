@@ -1,8 +1,11 @@
 import json
+from uuid import uuid4
 
 import aio_pika
+from sqlalchemy import text
 
 from core.logger import logger
+from database.notification_db import sessionLocal
 from database.template_db import get_session
 from handler import utils
 from handler.enums import ActionType
@@ -83,3 +86,14 @@ async def _handler_process(message_data: dict,
         content=message_data["template"],
     )
     await sender.send()
+
+    # Получение сессии вынесено сюда для измебежания ошибки при закрытии
+    # сессии
+    async with sessionLocal() as db:
+        notification_id = str(uuid4())
+        info = json.dumps(message_data)
+        user_id = message_data["user_id"]
+        # Дата уведомления проставляется в базе автоматически
+        await db.execute(text(f"INSERT INTO notifications (id, info, user_id) " \
+                              f"VALUES ('{notification_id}', '{info}', '{user_id}')"))
+        await db.commit()

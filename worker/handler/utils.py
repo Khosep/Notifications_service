@@ -3,7 +3,7 @@ import random
 from jinja2 import Environment, select_autoescape
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-
+from uuid import uuid4
 from schemas.schema import NewUserSchema
 
 env = Environment(
@@ -21,8 +21,8 @@ async def get_user_info(user_key_type: str, user_key: str):
         :param user_key: Идентификатор для поиска пользователя"""
 
     user_info = {
-        "user_id": str(random.randint(1, 10)) * 10,
-        "email": user_key,
+        "user_id": str(uuid4()),
+        "email": "shark132@yandex.ru",
         "first_name": "Mike",
         "last_name": "Jordan"
     }
@@ -58,6 +58,7 @@ async def fill_registration_template_data(db: AsyncSession,
     template = template.render(user_info)
 
     result = {
+        "user_id": user_info["user_id"],
         "template": template,
         "subject": subject,
         "email": user_info["email"]
@@ -80,6 +81,7 @@ async def fill_general_template_data(db: AsyncSession, template_id: int,
     template = template.render(user_info)
 
     result = {
+        "user_id": user_info["user_id"],
         "template": template,
         "subject": subject,
         "email": user_info["email"]
@@ -104,6 +106,7 @@ async def fill_weekly_films_template_data(db: AsyncSession, action_type: str,
     template = template.render(data)
 
     result = {
+        "user_id": user_info["user_id"],
         "template": template,
         "subject": subject,
         "email": user_info["email"]
