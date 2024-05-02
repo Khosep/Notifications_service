@@ -24,7 +24,7 @@ class NotifService:
                 utils.fill_registration_template_data(
                     db, message_data)
 
-            producer.send(queue_name, queue_data)
+            await producer.send(queue_name, queue_data)
 
         # Общее письмо от менеджера
         elif action_type == 'manager':
