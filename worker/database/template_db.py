@@ -1,4 +1,4 @@
-# db/postgres.py
+# database/template_db.py
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import declarative_base, sessionmaker
 
