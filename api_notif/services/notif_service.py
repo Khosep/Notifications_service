@@ -1,6 +1,6 @@
 from functools import lru_cache
 from typing import Any
-from enums import ActionType, UserKeyType
+from enums import ActionType
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,7 +33,7 @@ class NotifService:
             # Тип идентификатора пользователя (email, id)
             user_key_type = message_data.users["type"]
             queue_name = settings.rabbitmq_queue_manager
-            if user_key_type == UserKeyType.EMAIL.value:
+            if user_key_type == 'email':
                 for user_key in message_data.users["emails"]:
                     queue_data = await \
                         utils.fill_general_template_data(db,
