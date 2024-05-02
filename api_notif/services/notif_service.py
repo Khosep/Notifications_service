@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import Any
+from enums import ActionType, UserKeyType
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -18,7 +19,7 @@ class NotifService:
             db: AsyncSession,
             action_type: str
     ):
-        if action_type == 'registration':
+        if action_type == ActionType.REGISTRATION.value:
             queue_name = settings.rabbitmq_queue_service
             queue_data = await \
                 utils.fill_registration_template_data(
@@ -27,12 +28,12 @@ class NotifService:
             await producer.send(queue_name, queue_data)
 
         # Общее письмо от менеджера
-        elif action_type == 'manager':
+        elif action_type == ActionType.MANAGER.value:
             template_id = message_data.template_id
             # Тип идентификатора пользователя (email, id)
             user_key_type = message_data.users["type"]
             queue_name = settings.rabbitmq_queue_manager
-            if user_key_type == 'email':
+            if user_key_type == UserKeyType.EMAIL.value:
                 for user_key in message_data.users["emails"]:
                     queue_data = await \
                         utils.fill_general_template_data(db,
@@ -49,7 +50,7 @@ class NotifService:
                                                                user_key)
                     await producer.send(queue_name, queue_data)
 
-        elif action_type == 'weekly_films':
+        elif action_type == ActionType.WEEKLY_FILMS.value:
             queue_name = settings.rabbitmq_queue_scheduler
             for rec in message_data.users:
                 queue_data = await utils.fill_weekly_films_template_data(db,
