@@ -10,7 +10,7 @@ class User(db.Model, UserMixin):
     pwd = db.Column(db.String(300), nullable=False, unique=True)
 
     def __repr__(self):
-        return '<User %r>' % self.username
+        return '<User %r>' % self.name
 
 
 class NotificationTypes(db.Model):
