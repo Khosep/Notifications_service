@@ -2,9 +2,7 @@ from http import HTTPStatus
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from db.postgres import get_session
 from db.rabbitmq_producer import get_rabbitmq_producer
 from rabbitmq import RabbitMQBroker
 from schemas.schema import NewUserSchema, GeneralModel, WeeklyFilms
@@ -20,14 +18,12 @@ async def send_registration_message(message_data: NewUserSchema,
                                         NotifService, Depends(
                                             get_notif_service)],
                                     producer: Annotated[RabbitMQBroker, Depends(
-                                        get_rabbitmq_producer)],
-                                    db: AsyncSession = Depends(get_session)
+                                        get_rabbitmq_producer)]
                                     ):
     await notif_service.send_notification_to_broker(
         producer=producer,
         message_data=message_data,
-        db=db,
-        type='registration'
+        action_type='registration'
     )
 
     return HTTPStatus.OK
@@ -42,15 +38,13 @@ async def send_to_manager_queue(
         message_data: GeneralModel,
         notif_service: Annotated[NotifService, Depends(get_notif_service)],
         producer: Annotated[RabbitMQBroker, Depends(get_rabbitmq_producer)],
-        db: AsyncSession = Depends(get_session)
 ):
     """Отправляет сообщения группе пользователей."""
 
     await notif_service.send_notification_to_broker(
         producer=producer,
         message_data=message_data,
-        db=db,
-        type='manager'
+        action_type='manager'
     )
 
     return HTTPStatus.OK
@@ -65,14 +59,12 @@ async def send_to_scheduler_queue(
         message_data: WeeklyFilms,
         notif_service: Annotated[NotifService, Depends(get_notif_service)],
         producer: Annotated[RabbitMQBroker, Depends(get_rabbitmq_producer)],
-        db: AsyncSession = Depends(get_session)
 ):
     """Отправляет сообщения группе пользователей."""
 
     await notif_service.send_notification_to_broker(
         producer=producer,
         message_data=message_data,
-        db=db,
         action_type='weekly_films'
     )
 
