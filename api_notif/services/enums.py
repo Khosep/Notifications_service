@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class ActionType(Enum):
     REGISTRATION = 'registration'
     MANAGER = 'manager'

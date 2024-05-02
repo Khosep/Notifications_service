@@ -57,7 +57,7 @@ NewUserSchema, reg_type_name: str = 'registration'):
     result = {
         "template": template,
         "subject": subject,
-        "email": user_info["email"]
+        "email": user_info.email
     }
 
     return result
@@ -103,7 +103,7 @@ async def fill_weekly_films_template_data(db: AsyncSession, action_type: str,
     result = {
         "template": template,
         "subject": subject,
-        "email": user_info.email
+        "email": user_info["email"]
     }
 
     return result
